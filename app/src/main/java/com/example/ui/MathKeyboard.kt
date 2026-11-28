@@ -651,13 +651,17 @@ private fun PowerPreview(
     baseText: String = "",
     expText: String?
 ) {
+    val cleanStyle = androidx.compose.material3.LocalTextStyle.current.copy(
+        platformStyle = androidx.compose.ui.text.PlatformTextStyle(includeFontPadding = false)
+    )
     Row(verticalAlignment = Alignment.Top) {
-        Box(modifier = Modifier.padding(top = 8.dp)) {
+        Box(modifier = Modifier.padding(top = 7.dp)) {
             if (baseBox) {
                 MiniBox(13)
             } else {
                 Text(
                     text = baseText,
+                    style = cleanStyle,
                     fontSize = 14.sp,
                     lineHeight = 14.sp,
                     fontWeight = FontWeight.SemiBold,
@@ -669,6 +673,7 @@ private fun PowerPreview(
         if (expText != null) {
             Text(
                 text = expText,
+                style = cleanStyle,
                 fontSize = 10.sp,
                 lineHeight = 10.sp,
                 fontWeight = FontWeight.Bold,
@@ -702,6 +707,9 @@ private fun RootPreview(
     degreeText: String?,
     withDegreeBox: Boolean
 ) {
+    val cleanStyle = androidx.compose.material3.LocalTextStyle.current.copy(
+        platformStyle = androidx.compose.ui.text.PlatformTextStyle(includeFontPadding = false)
+    )
     Row(verticalAlignment = Alignment.CenterVertically) {
         if (withDegreeBox) {
             Box(modifier = Modifier.padding(bottom = 8.dp, end = 1.dp)) {
@@ -710,7 +718,9 @@ private fun RootPreview(
         } else if (degreeText != null) {
             Text(
                 text = degreeText,
+                style = cleanStyle,
                 fontSize = 10.sp,
+                lineHeight = 10.sp,
                 fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.primary,
                 modifier = Modifier.padding(bottom = 8.dp, end = 1.dp)
@@ -718,7 +728,9 @@ private fun RootPreview(
         }
         Text(
             text = "√",
+            style = cleanStyle,
             fontSize = 18.sp,
+            lineHeight = 18.sp,
             fontWeight = FontWeight.Bold,
             color = MaterialTheme.colorScheme.onSurface
         )
@@ -728,11 +740,16 @@ private fun RootPreview(
 
 @Composable
 private fun LogPreview(baseLabel: String?) {
+    val cleanStyle = androidx.compose.material3.LocalTextStyle.current.copy(
+        platformStyle = androidx.compose.ui.text.PlatformTextStyle(includeFontPadding = false)
+    )
     Row(verticalAlignment = Alignment.CenterVertically) {
         Text(
             text = "log",
+            style = cleanStyle,
             fontFamily = MathSerifFont,
             fontSize = 13.sp,
+            lineHeight = 13.sp,
             fontWeight = FontWeight.Medium,
             color = MaterialTheme.colorScheme.onSurface
         )
@@ -740,7 +757,9 @@ private fun LogPreview(baseLabel: String?) {
             if (baseLabel != null) {
                 Text(
                     text = baseLabel,
+                    style = cleanStyle,
                     fontSize = 9.5.sp,
+                    lineHeight = 9.5.sp,
                     fontStyle = if (baseLabel == "e") FontStyle.Italic else FontStyle.Normal,
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.primary

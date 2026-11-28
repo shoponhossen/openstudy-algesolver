@@ -228,7 +228,9 @@ fun MathSlot.toReadableString(): String {
                 is PowerNode -> {
                     val b = node.base.toReadableString()
                     val e = node.exponent.toReadableString()
-                    val wrappedBase = if (node.base.nodes.size > 1) "($b)" else b
+                    val isSingleAtom = node.base.nodes.size <= 1 ||
+                        node.base.nodes.all { it is SymbolNode && it.value.all { ch -> ch.isDigit() || ch == '.' } }
+                    val wrappedBase = if (isSingleAtom) b else "($b)"
                     if (e == "2") append("$wrappedBase²")
                     else if (e == "3") append("$wrappedBase³")
                     else append("$wrappedBase^($e)")

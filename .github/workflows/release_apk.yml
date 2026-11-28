@@ -1,7 +1,9 @@
 name: Build Android Release APK
 
 on:
+  push:
   workflow_dispatch:
+
 
 jobs:
   build-apk:
